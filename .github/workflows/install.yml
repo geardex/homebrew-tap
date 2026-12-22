@@ -27,7 +27,7 @@ jobs:
           test "$installed" = "$expected"
       - name: Open it
         run: |
-          open -a GearDex
+          open /Applications/GearDex.app
           sleep 10
           pgrep -f /Applications/GearDex.app/Contents/MacOS/
       - name: Audit
