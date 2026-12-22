@@ -1,0 +1,38 @@
+name: Install
+
+# Installs GearDex on a clean Mac the way people do, after every version change.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - name: Install
+        run: brew install --cask geardex/tap/geardex
+      - name: Check the app
+        run: |
+          app=/Applications/GearDex.app
+          codesign --verify --deep --strict "$app"
+          spctl --assess --type execute --verbose=2 "$app"
+          installed="$(defaults read "$app/Contents/Info" CFBundleShortVersionString)"
+          expected="$(sed -n 's/^  version "\(.*\)"$/\1/p' "$(brew --repository geardex/tap)/Casks/geardex.rb")"
+          echo "installed $installed, cask $expected"
+          test "$installed" = "$expected"
+      - name: Open it
+        run: |
+          open -a GearDex
+          sleep 10
+          pgrep -f /Applications/GearDex.app/Contents/MacOS/
+      - name: Audit
+        run: brew audit --cask --online --strict geardex/tap/geardex
+      - name: Uninstall
+        run: |
+          brew uninstall --cask --zap geardex
+          test ! -e /Applications/GearDex.app
