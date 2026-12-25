@@ -1,6 +1,6 @@
 cask "geardex" do
-  version "1.11.5"
-  sha256 "eafdc212da604f41637c71f9caf47716ca2711610481a669ca0f658ed445e19d"
+  version "1.12.0"
+  sha256 "ec8314c5b75dc3836a084883e0189ef3671ef7155294010821c390a0bc1a765b"
 
   url "https://github.com/dylandersen/geardex-public/releases/download/mac-v#{version}/GearDex-#{version}.dmg"
   name "GearDex"
